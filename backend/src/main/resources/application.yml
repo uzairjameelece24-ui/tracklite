@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/tracklite}
+    username: ${DATABASE_USER:tracklite}
+    password: ${DATABASE_PASSWORD:tracklite_dev_password}
+    hikari:
+      maximum-pool-size: 5
+  sql:
+    init:
+      mode: always
+
+server:
+  port: ${PORT:8080}
+
+tracklite:
+  allowed-origin: ${ALLOWED_ORIGIN:http://localhost:4200}
+  allowed-redirect-host: ${ALLOWED_REDIRECT_HOST:localhost}
